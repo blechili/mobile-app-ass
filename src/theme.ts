@@ -115,12 +115,19 @@ const androidElevation: Record<ElevationLevel, ViewStyle> = {
   high: { elevation: 12 },
 };
 
+const webShadows: Record<ElevationLevel, ViewStyle> = {
+  none: {},
+  low: { boxShadow: '0px 1px 2px rgba(0,0,0,0.12)' },
+  medium: { boxShadow: '0px 4px 8px rgba(0,0,0,0.15)' },
+  high: { boxShadow: '0px 10px 16px rgba(0,0,0,0.2)' },
+};
+
 export function elevation(level: ElevationLevel): ViewStyle {
   return Platform.select<ViewStyle>({
     ios: iosShadows[level],
     android: androidElevation[level],
     // Web/other: fall back to CSS box-shadow so the card still lifts off the page.
-    default: level === 'none' ? {} : { boxShadow: '0px 4px 12px rgba(0,0,0,0.15)' },
+    default: webShadows[level],
   });
 }
 
