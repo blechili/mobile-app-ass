@@ -63,15 +63,35 @@ The corner badge also shows live JS FPS and the lowest value since you switched 
 
 ## 2. Flexbox layout: header, scrollable body, fixed footer
 
-`FlexboxLayoutScreen.tsx` uses only Flexbox. It has no `position: 'absolute'`, no `Dimensions`, and no hardcoded screen heights.
+`FlexboxLayoutScreen.tsx` recreates the two Midsemester Figma frames in [`midsem/`](midsem/):
 
-- **Root:** `flex: 1, flexDirection: 'column'`.
-- **Header:** `flexShrink: 0`, `flexDirection: 'row'`, `justifyContent: 'space-between'`.
-- **Body:** a `ScrollView` with `flex: 1`. It takes all remaining space and scrolls on its own.
-- **Inside the body:** stat tiles use `flex: 1` each. The quick-link grid uses `flexWrap: 'wrap'` with `flexBasis: '48%'`. List rows use `avatar | flex:1 text | badge`.
-- **Footer:** `flexShrink: 0`, `flexDirection: 'row'`, `justifyContent: 'space-around'`. It stays fixed because it sits outside the ScrollView. A safe-area bottom inset is added as padding.
+| Figma frame | Tab in the app |
+|---|---|
+| `iPhone 13 mini - 3.png` | **Invest**: alert icon header, total-investment card, map, *Available Stocks* and *Active investments* rows |
+| `iPhone 13 mini - 4.png` | **Feed**: full-height story card with a back button, headline and progress track |
 
-> Change the labels and colours to match your Midsemester screenshot. The structure is what the task asks for.
+Tap **Invest** or **Feed** in the footer to switch between them.
+
+**Flexbox only.** The screen has no `position: 'absolute'`, no `Dimensions` and no hardcoded screen heights.
+
+```
+root            flex: 1, flexDirection: column
+├─ header       flexShrink: 0, row, justifyContent: flex-end   (alert icon)
+├─ body         flex: 1  → ScrollView, takes all remaining height
+│   ├─ summary card    row: text column (flex: 1) | illustration
+│   ├─ map             width: 100%
+│   └─ section × 2     header row (space-between: title | "See all" pill)
+│                      + horizontal ScrollView of cards (gap)
+└─ footer       flexShrink: 0, row, each tab flex: 1 (outside the ScrollView, so it stays fixed)
+```
+
+The Feed card overlays use Flexbox too, not absolute positioning. The `ImageBackground` is a **row**:
+- The left column is `flex: 1` with `justifyContent: 'space-between'`, which puts the back button at the top and the headline at the bottom.
+- The right column holds the progress thumb, plus a track with `flex: 1` that fills the remaining height.
+
+Horizontal card rows use a negative `marginHorizontal` to cancel the body padding, so they run to the screen edge like in the design.
+
+The colours were sampled from the Figma PNGs and live in `theme.ts` (`midsemColors`). The font is Outfit (`@expo-google-fonts/outfit`), and the icons come from `@expo/vector-icons`. The images in `assets/midsem/` were cropped from the Figma exports, so they're lower resolution than the originals. Exporting them directly from Figma would make them sharper.
 
 ---
 

@@ -7,7 +7,7 @@ import ListPerformanceScreen from './src/screens/ListPerformanceScreen';
 import FlexboxLayoutScreen from './src/screens/FlexboxLayoutScreen';
 import PlatformCardScreen from './src/screens/PlatformCardScreen';
 import ThemeDemoScreen from './src/screens/ThemeDemoScreen';
-import { colors, spacing, typography } from './src/theme';
+import { colors, midsemColors, spacing, typography } from './src/theme';
 
 const SCREENS = [
   { key: 'list', title: '1. List performance', subtitle: 'ScrollView vs FlatList, 1,000 items', Component: ListPerformanceScreen },
@@ -21,6 +21,8 @@ type ScreenKey = (typeof SCREENS)[number]['key'];
 export default function App() {
   const [current, setCurrent] = useState<ScreenKey | null>(null);
   const screen = SCREENS.find((s) => s.key === current);
+  // The Midsemester design is dark, so the top bar goes dark on that screen.
+  const dark = current === 'flex';
 
   // Android hardware back returns to the menu.
   useEffect(() => {
@@ -36,15 +38,15 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-        <StatusBar style="dark" />
-        <View style={styles.nav}>
+      <SafeAreaView style={[styles.safe, dark && { backgroundColor: midsemColors.background }]} edges={['top', 'left', 'right']}>
+        <StatusBar style={dark ? 'light' : 'dark'} />
+        <View style={[styles.nav, dark && styles.navDark]}>
           {screen ? (
             <Pressable onPress={() => setCurrent(null)} hitSlop={12}>
-              <Text style={styles.back}>‹ Back</Text>
+              <Text style={[styles.back, dark && { color: midsemColors.text }]}>‹ Back</Text>
             </Pressable>
           ) : null}
-          <Text style={styles.navTitle} numberOfLines={1}>
+          <Text style={[styles.navTitle, dark && { color: midsemColors.text }]} numberOfLines={1}>
             {screen ? screen.title : 'Mobile App Assignment'}
           </Text>
         </View>
@@ -77,6 +79,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
     backgroundColor: colors.surface,
   },
+  navDark: { backgroundColor: midsemColors.background, borderBottomColor: midsemColors.card },
   back: { ...typography.body, color: colors.primary },
   navTitle: { ...typography.subheading, flex: 1 },
   menu: { padding: spacing.lg },

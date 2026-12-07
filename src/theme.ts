@@ -124,6 +124,29 @@ export function elevation(level: ElevationLevel): ViewStyle {
   });
 }
 
-export const theme = { colors, spacing, radii, fontSizes, fontWeights, typography, elevation } as const;
+// ---------- Midsemester design (Task 2): dark palette sampled from the Figma frames ----------
+export const midsemColors = {
+  background: '#0C100F',
+  summaryCard: '#273731',
+  card: '#141B18',
+  pill: '#3A4943',
+  pillBorder: '#48544E',
+  seeAllBg: '#1D2924',
+  seeAllBorder: '#374D44',
+  accent: '#6FCF97',
+  text: '#FBF3EB',
+  textDim: 'rgba(251,243,235,0.75)',
+  backButton: 'rgba(113,107,84,0.85)',
+  track: 'rgba(251,243,235,0.35)',
+} as const;
+
+export const midsemFonts = {
+  regular: 'Outfit_400Regular',
+  medium: 'Outfit_500Medium',
+  semibold: 'Outfit_600SemiBold',
+  bold: 'Outfit_700Bold',
+} as const;
+
+export const theme = { colors, spacing, radii, fontSizes, fontWeights, typography, elevation, midsemColors, midsemFonts } as const;
 export type Theme = typeof theme;
 export default theme;
