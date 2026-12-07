@@ -114,15 +114,20 @@ The colours were sampled from the Figma PNGs and live in `theme.ts` (`midsemColo
 - **Android** uses `elevation` (2, 6 or 12). Android ignores the iOS shadow props.
 - **Web** falls back to `boxShadow`.
 
-`Card` applies `elevation(level)`. `PlatformCardScreen` shows a card at each level, the active platform, and the exact style object in use.
+`Card` applies `elevation(level)`. The **Platform styling** screen shows:
+- which platform the app is running on
+- the old card next to the new card
+- the new card at each level (None, Low, Medium, High), with the style values in use
 
 The original `CardBefore` had only iOS shadow props, so **on Android it showed no shadow at all**. That was the bug this task fixes.
 
-**Verification:** run the Platform styling screen on both the iOS simulator and the Android emulator, and take a screenshot of each.
+**Verification**
 
-| iOS simulator | Android emulator |
+| iOS (iPhone, iOS 18.3.1, Expo Go) | Android (emulator) |
 |---|---|
-| _screenshot_ | _screenshot_ |
+| <img src="screenshots/task3-ios.jpeg" width="260"> | _pending_ |
+
+**On iOS** both the old and new cards have a shadow, because both use the iOS shadow props. The four levels get stronger as the values increase, from no shadow up to radius 16 · opacity 0.2 · y 10.
 
 ---
 
