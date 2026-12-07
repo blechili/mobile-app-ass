@@ -123,11 +123,18 @@ The original `CardBefore` had only iOS shadow props, so **on Android it showed n
 
 **Verification**
 
-| iOS (iPhone, iOS 18.3.1, Expo Go) | Android (emulator) |
-|---|---|
-| <img src="screenshots/task3-ios.jpeg" width="260"> | _pending_ |
+| iOS (iPhone, iOS 18.3.1, Expo Go) |
+|---|
+| <img src="screenshots/task3-ios.jpeg" width="260"> |
 
 **On iOS** both the old and new cards have a shadow, because both use the iOS shadow props. The four levels get stronger as the values increase, from no shadow up to radius 16 · opacity 0.2 · y 10.
+
+**Android.** I couldn't test on Android: I had no Android device, and my internet was too slow to download the Android emulator (about 2 GB). Based on the code, this is what the same screen shows on Android:
+- The **Before** card has **no shadow** and looks flat. Android ignores `shadowColor`, `shadowOffset`, `shadowOpacity` and `shadowRadius`.
+- The **After** card and the level cards use `elevation` (`0`, `2`, `6`, `12`), so they get Android's native shadow, getting stronger from None to High.
+- The "Running on" banner says Android, and each card's note reads `elevation: N` instead of the iOS values.
+
+To check it, open the app on an Android phone or emulator through Expo Go, or use the Android preview in Expo Snack.
 
 ---
 
