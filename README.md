@@ -48,16 +48,27 @@ src/screens/ThemeDemoScreen.tsx         Task 4
 
 The corner badge also shows live JS FPS and the lowest value since you switched mode.
 
-**Results** (fill in from your own run):
+**Results**: measured on an iPhone in Expo Go, using the in-app badge and React Native's Performance Monitor.
 
-| Metric | ScrollView | FlatList |
-|---|---|---|
-| Mount time (ms) | | |
-| Min UI FPS while scrolling | | |
-| Min JS FPS while scrolling | | |
-| RAM (MB) | | |
+| Metric | ScrollView | FlatList | Difference |
+|---|---|---|---|
+| Mount time | **881 ms** | **90 ms** | FlatList ~9.8× faster |
+| Min JS FPS while fling-scrolling (in-app badge) | 58 | 57 | about the same |
+| UI FPS (Performance Monitor) | 60 | 60 | same |
+| RAM (Performance Monitor) | **453.88 MB** | **282.60 MB** | FlatList uses ~171 MB (~38%) less |
+| Hermes JS heap | 49.24 MB | 37.60 MB | FlatList uses ~12 MB less |
 
-**Expected outcome:** ScrollView takes noticeably longer to mount and uses more memory, because it builds all 1,000 rows up front. Once mounted it can scroll smoothly, since everything is already rendered. FlatList mounts almost instantly and keeps memory flat. Very fast flings may briefly show blank space while rows render. FlatList is the right choice for long or unbounded lists.
+| ScrollView | FlatList |
+|---|---|
+| <img src="screenshots/task1-scrollview.jpeg" width="260"> | <img src="screenshots/task1-flatlist.jpeg" width="260"> |
+| <img src="screenshots/task1-perfmon-scrollview.jpeg" width="260"> | <img src="screenshots/task1-perfmon-flatlist.jpeg" width="260"> |
+
+**What the results show**
+
+- **Start-up cost.** ScrollView took 881 ms to appear because it creates all 1,000 rows before showing anything. FlatList rendered only the first screenful (`initialNumToRender={15}`) and appeared in 90 ms.
+- **Memory.** ScrollView keeps all 1,000 rows in memory: about 171 MB more RAM and 12 MB more JS heap. FlatList keeps only a window of rows around the viewport (`windowSize={11}`) and recycles the rest, so its memory stays flat no matter how long the list is.
+- **Scrolling smoothness.** On this phone both stayed at about 60 FPS (min 57 to 58). A modern iPhone has enough power to scroll 1,000 simple rows either way. The difference appears in mount time and memory. On a low-end Android device, or with heavier rows, ScrollView's memory use would start to drop frames and could crash the app.
+- **Conclusion.** For long or unbounded lists, use FlatList. ScrollView suits short, fixed content such as forms and settings pages.
 
 ---
 
