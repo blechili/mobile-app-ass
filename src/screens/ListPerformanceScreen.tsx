@@ -30,22 +30,29 @@ function makeItems(): Item[] {
 }
 
 export default function ListPerformanceScreen() {
-  const data = useMemo(makeItems, []);
+  const data = useMemo(() => makeItems(), []);
   const [mode, setMode] = useState<Mode>('flatlist');
   const [mountMs, setMountMs] = useState<number | null>(null);
-  const startRef = useRef(Date.now());
+  // Lazy initialiser runs once, before the first list render, so the
+  // initial mount time includes rendering all the rows.
+  const [firstRenderAt] = useState(() => Date.now());
+  const startRef = useRef<number | null>(null);
 
-  const switchTo = (next: Mode) => {
-    if (next === mode) return;
-    setMountMs(null);
-    startRef.current = Date.now();
-    setMode(next);
-  };
+  // Event handler (runs on press, not during render).
+  const switchTo = useCallback(
+    (next: Mode) => {
+      if (next === mode) return;
+      setMountMs(null);
+      startRef.current = Date.now();
+      setMode(next);
+    },
+    [mode],
+  );
 
   // Time from pressing the toggle until the list has laid out.
   const onListLayout = useCallback(() => {
-    setMountMs((prev) => prev ?? Date.now() - startRef.current);
-  }, []);
+    setMountMs((prev) => prev ?? Date.now() - (startRef.current ?? firstRenderAt));
+  }, [firstRenderAt]);
 
   useEffect(() => {
     console.log(`[perf] ${mode} mounted in ${mountMs ?? '?'} ms`);

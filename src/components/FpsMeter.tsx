@@ -8,12 +8,13 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, radii, spacing, typography } from '../theme';
 
 export default function FpsMeter() {
-  const [fps, setFps] = useState(0);
+  const [fps, setFps] = useState<number | null>(null);
   const [minFps, setMinFps] = useState<number | null>(null);
   const frames = useRef(0);
-  const last = useRef(Date.now());
+  const last = useRef(0);
 
   useEffect(() => {
+    last.current = Date.now();
     let id: number;
     const loop = () => {
       frames.current += 1;
@@ -31,11 +32,13 @@ export default function FpsMeter() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const color = fps >= 55 ? colors.success : fps >= 40 ? colors.warning : colors.danger;
+  // Grey until the first one-second sample is in.
+  const color =
+    fps === null ? colors.textMuted : fps >= 55 ? colors.success : fps >= 40 ? colors.warning : colors.danger;
 
   return (
     <View style={styles.wrap}>
-      <Text style={[styles.text, { color }]}>JS {fps} fps</Text>
+      <Text style={[styles.text, { color }]}>JS {fps ?? '–'} fps</Text>
       <Text style={styles.min}>min {minFps ?? '–'}</Text>
     </View>
   );
